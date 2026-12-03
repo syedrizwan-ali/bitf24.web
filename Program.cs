@@ -1,6 +1,8 @@
 using FCIT.BITF24A.Web.DB_Models;
 using FCIT.BITF24A.Web.DiPractice_01;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,7 @@ builder.Services.AddDbContext<Bitf24aDbContext>(o =>
     o.UseSqlServer(connectionString)
     );
 
+builder.Services.AddOpenApi();
 
 builder.Services.AddKeyedScoped<IPaymentMethod, JazzCash>("jazz");
 builder.Services.AddKeyedScoped<IPaymentMethod, EasyPaisa>("epaisa");
@@ -26,6 +29,9 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+app.MapOpenApi();
+app.UseSwaggerUI(c => c.SwaggerEndpoint("/openapi/v1.json", "API V1"));
    
 app.UseHttpsRedirection();
 app.UseRouting();

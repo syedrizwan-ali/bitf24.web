@@ -1,4 +1,5 @@
 ﻿using FCIT.BITF24A.Web.DB_Models;
+using FCIT.BITF24A.Web.RequestObjects;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,12 +19,17 @@ namespace FCIT.BITF24A.Web.Controllers
         [HttpGet, Route("Health")]
         public bool Health() => true;
 
-        [HttpGet, Route("Login")]
-        public bool Login(string username, string password)
+        [HttpPost, Route("Login")]
+        public bool Login(LoginObj obj)
         {
+            if (obj == null)
+            {
+                throw new Exception("No data found");
+            } 
+
             var doesExist = _dbContext.Users
-                .Any(x => x.Username == username 
-                && x.Password == password);
+                .Any(x => x.Username == obj.Username 
+                && x.Password == obj.Password);
             
             return doesExist;
         }
