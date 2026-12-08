@@ -1,4 +1,5 @@
-﻿using FCIT.BITF24A.Web.DB_Models;
+﻿using FCIT.BITF24A.Web.Attributes;
+using FCIT.BITF24A.Web.DB_Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
@@ -14,6 +15,13 @@ namespace FCIT.BITF24A.Web.Controllers
         public RbacController(Bitf24aDbContext dbContext)
         {
             _dbContext = dbContext;
+        }
+
+        [Authorize("admin")]
+        [HttpGet, Route("admin-only-two")]
+        public string TheSecondApiWithAdminAccess()
+        {
+            return "hello";
         }
 
         [HttpGet, Route("TheApiWithAdminAccess")]

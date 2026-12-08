@@ -20,18 +20,28 @@ namespace FCIT.BITF24A.Web.Controllers
         public bool Health() => true;
 
         [HttpPost, Route("Login")]
-        public bool Login(LoginObj obj)
+        public string Login(LoginObj obj)
         {
             if (obj == null)
             {
                 throw new Exception("No data found");
             } 
 
-            var doesExist = _dbContext.Users
-                .Any(x => x.Username == obj.Username 
-                && x.Password == obj.Password);
+            var user = _dbContext.Users
+                .Where(x => x.Username == obj.Username 
+                && x.Password == obj.Password)
+                .FirstOrDefault();
             
-            return doesExist;
+            if (user != null)
+            {
+                user.LoginKey = Guid.NewGuid().ToString();
+
+                _dbContext.SaveChanges();
+
+                return user.LoginKey;
+            }
+
+            throw new AccessViolationException();
         }
     }
 }

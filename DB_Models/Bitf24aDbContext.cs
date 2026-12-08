@@ -131,6 +131,8 @@ public partial class Bitf24aDbContext : DbContext
                 .IsRequired()
                 .HasMaxLength(100)
                 .IsUnicode(false);
+            entity.Property(e => e.LoginKey)
+                .IsUnicode(false);
         });
 
         modelBuilder.Entity<UserRole>(entity =>
